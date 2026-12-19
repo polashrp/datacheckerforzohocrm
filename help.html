@@ -5,149 +5,472 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Help & User Guide — Data Check for Zoho CRM</title>
   <meta name="description" content="Step-by-step guide to install and use Data Check for Zoho CRM. Learn how to scan Leads, Contacts, and Accounts for missing data and duplicates.">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    :root {
-      --primary: #2563eb;
-      --dark: #1e293b;
-      --muted: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --orange: #d97706;
-      --red: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
+    * {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--dark);
-      line-height: 1.65;
+      padding: 0;
+      box-sizing: border-box;
     }
-    header {
-      background: linear-gradient(135deg, #1e40af, #2563eb);
-      color: #fff;
-      padding: 48px 20px;
-      text-align: center;
+
+    body {
+      background: #f4f7fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1a2639;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
     }
-    header h1 { margin: 0 0 8px; font-size: 2rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 1.05rem; }
-    .container { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ---- NAVIGATION (shared with index.html) ---- */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 4px 12px rgba(0, 20, 30, 0.04);
+      margin-bottom: 2.2rem;
+      border: 1px solid #e4ebf3;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand i {
+      color: #1d6f9c;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem 1.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2a4058;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #1d6f9c;
+      color: #0b2b4a;
+    }
+
+    .nav-links a.active {
+      border-bottom-color: #1d6f9c;
+      color: #0b2b4a;
+    }
+
+    .nav-links .btn-outline {
+      background: #e4eff9;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      border-bottom: none;
+      font-weight: 600;
+      color: #004c7a;
+    }
+
+    .nav-links .btn-outline:hover {
+      background: #c8dcee;
+      border-bottom: none;
+    }
+
+    /* ---- HERO / HEADER (shared with index.html) ---- */
+    .hero {
+      background: linear-gradient(145deg, #0b2b4a, #133e5e);
+      color: white;
+      padding: 2.5rem 2.5rem 2rem 2.5rem;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 20, 40, 0.25);
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "⚡";
+      font-size: 8rem;
+      opacity: 0.08;
+      position: absolute;
+      right: -10px;
+      bottom: -30px;
+      transform: rotate(10deg);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #d4e6ff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 i {
+      color: #7bc9ff;
+      margin-right: 8px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero .free-tag {
+      display: inline-block;
+      background: #2e9b5e;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(46, 155, 94, 0.3);
+    }
+
+    .hero .free-tag i {
+      margin-right: 6px;
+    }
+
+    /* ---- HELP PAGE CONTENT STYLES ---- */
     nav.toc {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
+      background: white;
+      border: 1px solid #e4ebf3;
+      border-radius: 20px;
+      padding: 20px 28px;
       margin-bottom: 32px;
+      box-shadow: 0 4px 12px rgba(0, 20, 30, 0.03);
     }
-    nav.toc h2 { margin: 0 0 12px; font-size: 1.1rem; }
-    nav.toc ol { margin: 0; padding-left: 20px; }
-    nav.toc li { margin: 6px 0; }
-    nav.toc a { color: var(--primary); text-decoration: none; }
-    nav.toc a:hover { text-decoration: underline; }
+
+    nav.toc h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 32px;
+    }
+
+    nav.toc li {
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+
+    nav.toc a {
+      color: #1d6f9c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+
     section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 28px 30px;
+      background: white;
+      border: 1px solid #e4ebf3;
+      border-radius: 24px;
+      padding: 28px 32px;
       margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0, 20, 30, 0.04);
     }
-    h2 { margin-top: 0; font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-    h3 { margin: 24px 0 8px; font-size: 1.15rem; color: #0f172a; }
-    p { margin: 8px 0 14px; }
-    ul, ol { margin: 8px 0 16px; padding-left: 22px; }
-    li { margin: 6px 0; }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: #0b2b4a;
+      border-bottom: 2px solid #e4ebf3;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h3 {
+      margin: 24px 0 8px;
+      font-size: 1.15rem;
+      color: #133e5e;
+    }
+
+    section p {
+      margin: 8px 0 14px;
+      color: #2f4057;
+    }
+
+    section ul,
+    section ol {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+      color: #2f4057;
+    }
+
+    section li {
+      margin: 6px 0;
+    }
+
     code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
+      background: #eef4fb;
+      padding: 2px 7px;
+      border-radius: 5px;
       font-size: 0.9em;
-      color: #0f172a;
+      color: #004c7a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
+
     .step {
       display: flex;
       gap: 14px;
       margin: 16px 0;
-      padding: 16px;
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      border-radius: 0 8px 8px 0;
+      padding: 16px 18px;
+      background: #f8fbff;
+      border-left: 4px solid #1d6f9c;
+      border-radius: 0 14px 14px 0;
     }
+
     .step-num {
       flex-shrink: 0;
       width: 32px;
       height: 32px;
-      background: var(--primary);
+      background: #1d6f9c;
       color: #fff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      font-size: 0.95rem;
     }
+
     .note {
-      background: #eff6ff;
-      border-left: 4px solid var(--primary);
+      background: #e9f2fa;
+      border-left: 4px solid #1d6f9c;
       padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 14px 14px 0;
       margin: 16px 0;
+      color: #1f3a54;
     }
+
     .warning {
       background: #fef3c7;
-      border-left: 4px solid var(--orange);
+      border-left: 4px solid #d97706;
       padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 14px 14px 0;
       margin: 16px 0;
+      color: #5c3b00;
     }
+
     .success {
-      background: #f0fdf4;
-      border-left: 4px solid var(--green);
+      background: #ecfdf3;
+      border-left: 4px solid #2e9b5e;
       padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0 14px 14px 0;
       margin: 16px 0;
+      color: #14532d;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 16px 0;
       font-size: 0.95rem;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
     }
+
     th, td {
       text-align: left;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border: 1px solid #e4ebf3;
+      color: #2f4057;
     }
-    th { background: #f1f5f9; font-weight: 600; }
+
+    th {
+      background: #eef4fb;
+      font-weight: 600;
+      color: #0b2b4a;
+    }
+
     .screenshot-placeholder {
-      background: #f1f5f9;
-      border: 2px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 32px;
+      background: #f8fbff;
+      border: 1px solid #d6e3f2;
+      border-radius: 16px;
+      padding: 14px;
       text-align: center;
-      color: var(--muted);
-      margin: 16px 0;
+      margin: 20px 0;
+    }
+
+    .screenshot-placeholder img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #e4ebf3;
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      color: #5a7189;
+      margin-top: 8px;
+    }
+
+    /* ---- FOOTER (shared with index.html) ---- */
+    .footer-note {
+      margin-top: 2.2rem;
+      text-align: center;
+      color: #4e637a;
+      border-top: 1px solid #d5e0ec;
+      padding-top: 2rem;
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-note i {
+      color: #1d6f9c;
+      margin-right: 4px;
+    }
+
+    .legal-links {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
       font-size: 0.9rem;
     }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 24px 20px;
-      border-top: 1px solid var(--border);
+
+    .legal-links a {
+      color: #1d6f9c;
+      text-decoration: none;
+      font-weight: 500;
     }
+
+    .legal-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 700px) {
+      .main-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+        padding: 1rem 1.5rem;
+        border-radius: 28px;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 0.3rem 1.2rem;
+      }
+      nav.toc ol {
+        columns: 1;
+      }
+    }
+
     @media (max-width: 600px) {
-      header h1 { font-size: 1.5rem; }
-      section { padding: 20px; }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .hero {
+        padding: 1.8rem 1.5rem;
+      }
+      section {
+        padding: 20px;
+      }
+    }
+
+    i.fa-solid, i.fa-regular, i.fa-duotone {
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-
 <div class="container">
 
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="main-nav">
+    <div class="nav-brand">
+      <i class="fas fa-database"></i> Data Check
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="help.html" class="active">Help</a></li>
+      <li><a href="https://marketplace.zoho.com" target="_blank" class="btn-outline">
+        <i class="fas fa-external-link-alt"></i> Marketplace
+      </a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO / HEADER ===== -->
+  <div class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-book-open" style="margin-right: 6px;"></i> Help &amp; User Guide
+    </div>
+    <h1>
+      <i class="fas fa-database"></i> Data Check for Zoho CRM
+    </h1>
+    <p>
+      Step-by-step guide to install, scan, and understand your data-quality report.
+    </p>
+    <div class="free-tag">
+      <i class="fas fa-circle-check"></i> 100% free · no subscription
+    </div>
+  </div>
+
+  <!-- ===== TABLE OF CONTENTS ===== -->
   <nav class="toc">
-    <h2>On this page</h2>
+    <h2><i class="fas fa-list-ul" style="color: #1d6f9c;"></i> On this page</h2>
     <ol>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#requirements">Requirements</a></li>
@@ -165,7 +488,7 @@
 
   <!-- 1. OVERVIEW -->
   <section id="overview">
-    <h2>1. Overview</h2>
+    <h2><i class="fas fa-circle-info" style="color: #1d6f9c;"></i> 1. Overview</h2>
     <p><strong>Data Check for Zoho CRM</strong> is a free data-quality scanner that helps you identify missing, incomplete, and duplicate records across your Zoho CRM <strong>Leads</strong>, <strong>Contacts</strong>, and <strong>Accounts</strong>. Instead of manually checking thousands of records, you can scan a selected date range in seconds and receive a visual report showing exactly where your CRM data needs attention.</p>
     <p>The extension produces a <strong>Data Health Score</strong> (0–100%) per module, highlights missing email, phone, mobile, and address data, and performs a cross-module duplicate scan based on exact email, phone, name, company, or website domain matches.</p>
     <div class="note">
@@ -175,7 +498,7 @@
 
   <!-- 2. REQUIREMENTS -->
   <section id="requirements">
-    <h2>2. Requirements</h2>
+    <h2><i class="fas fa-clipboard-check" style="color: #1d6f9c;"></i> 2. Requirements</h2>
     <ul>
       <li>An active <strong>Zoho CRM</strong> account (any edition).</li>
       <li>You must be a <strong>CRM Administrator</strong> to install the extension.</li>
@@ -186,7 +509,7 @@
 
   <!-- 3. INSTALL -->
   <section id="install">
-    <h2>3. How to Install</h2>
+    <h2><i class="fas fa-download" style="color: #1d6f9c;"></i> 3. How to Install</h2>
 
     <div class="step">
       <div class="step-num">1</div>
@@ -217,13 +540,13 @@
     </div>
 
     <div class="success">
-      Installation is complete. The extension will now appear in your Zoho CRM sidebar or widget panel.
+      <i class="fas fa-circle-check"></i> Installation is complete. The extension will now appear in your Zoho CRM sidebar or widget panel.
     </div>
   </section>
 
   <!-- 4. ACCESS -->
   <section id="access">
-    <h2>4. How to Open the Extension</h2>
+    <h2><i class="fas fa-up-right-from-square" style="color: #1d6f9c;"></i> 4. How to Open the Extension</h2>
     <p>After installation, open the extension from any of these locations:</p>
     <ul>
       <li><strong>Sidebar panel:</strong> Click the <em>Data Checker</em> icon in the CRM right-hand sidebar.</li>
@@ -231,14 +554,14 @@
       <li><strong>Marketplace → Installed:</strong> Click the extension name to launch it.</li>
     </ul>
     <div class="screenshot-placeholder">
-      <img src="https://polashrp.github.io/datacheckerforzohocrm/i1.png" width="100%"
-    height="auto" alt="Data Quality Report">
+      <img src="https://polashrp.github.io/datacheckerforzohocrm/i1.png" alt="Data Check extension opened inside Zoho CRM">
+      <div class="caption">Opening Data Check inside Zoho CRM</div>
     </div>
   </section>
 
   <!-- 5. SCAN -->
   <section id="scan">
-    <h2>5. Running a Data Quality Scan</h2>
+    <h2><i class="fas fa-magnifying-glass-chart" style="color: #1d6f9c;"></i> 5. Running a Data Quality Scan</h2>
 
     <div class="step">
       <div class="step-num">1</div>
@@ -262,8 +585,9 @@
     </div>
 
     <div class="screenshot-placeholder">
-<img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_1.png" width="100%"
-    height="auto" alt="Data Quality Report">    </div>
+      <img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_1.png" alt="Data Quality Report dashboard">
+      <div class="caption">Data Quality Report after scanning Leads, Contacts, and Accounts</div>
+    </div>
 
     <div class="note">
       <strong>Tip:</strong> To scan your entire database, set a very wide date range (for example, 01/01/2000 to today). Larger ranges take slightly longer.
@@ -272,7 +596,7 @@
 
   <!-- 6. REPORT -->
   <section id="report">
-    <h2>6. Understanding the Report</h2>
+    <h2><i class="fas fa-chart-pie" style="color: #1d6f9c;"></i> 6. Understanding the Report</h2>
 
     <h3>Module Tabs</h3>
     <p>The top row shows four tabs:</p>
@@ -310,13 +634,14 @@
     <p>A bar chart compares the health scores of Leads, Contacts, and Accounts side by side, so you can quickly see which module needs the most attention.</p>
 
     <div class="screenshot-placeholder">
-<img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_1.png" width="100%"
-    height="auto" alt="Data Quality Report">    </div>
+      <img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_1.png" alt="Data Quality Report charts and issue cards">
+      <div class="caption">Health score, issue cards, and charts in the report</div>
+    </div>
   </section>
 
   <!-- 7. DUPLICATES -->
   <section id="duplicates">
-    <h2>7. Checking Duplicates</h2>
+    <h2><i class="fas fa-copy" style="color: #1d6f9c;"></i> 7. Checking Duplicates</h2>
     <p>Click the <strong>Duplicates</strong> tab to run a cross-module duplicate scan. The scan looks for records that share matching values across Leads, Contacts, and Accounts.</p>
 
     <h3>Duplicate Match Types</h3>
@@ -337,13 +662,14 @@
     </div>
 
     <div class="screenshot-placeholder">
-<img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_2.png" width="100%"
-    height="auto" alt="Data Quality Report">    </div>
+      <img src="https://polashrp.github.io/datacheckerforzohocrm/screenshot_2.png" alt="Duplicates tab showing duplicate groups">
+      <div class="caption">Duplicate groups grouped by match type</div>
+    </div>
   </section>
 
   <!-- 8. METRICS -->
   <section id="metrics">
-    <h2>8. Data Health Score &amp; Field Definitions</h2>
+    <h2><i class="fas fa-gauge-high" style="color: #1d6f9c;"></i> 8. Data Health Score &amp; Field Definitions</h2>
 
     <h3>How the Data Health Score is Calculated</h3>
     <p>The score is the percentage of records in the selected module that have <strong>all required fields complete</strong> (no missing email, phone, mobile, or incomplete address).</p>
@@ -368,7 +694,7 @@
 
   <!-- 9. FIX -->
   <section id="fix">
-    <h2>9. What to Do After the Scan</h2>
+    <h2><i class="fas fa-wrench" style="color: #1d6f9c;"></i> 9. What to Do After the Scan</h2>
     <p>Data Check is a <strong>scanner and reporting tool</strong>. To fix the issues it finds, you can:</p>
     <ol>
       <li><strong>Manually clean records</strong> in Zoho CRM using the duplicate groups and issue counts as your checklist.</li>
@@ -384,7 +710,7 @@
 
   <!-- 10. FAQ -->
   <section id="faq">
-    <h2>10. FAQ &amp; Troubleshooting</h2>
+    <h2><i class="fas fa-circle-question" style="color: #1d6f9c;"></i> 10. FAQ &amp; Troubleshooting</h2>
 
     <h3>Why is my Health Score 0% or very low?</h3>
     <p>Your scanned records may have many blank fields (especially Mobile and Address). Check the issue cards to see which fields are missing most often. Also confirm your date range actually includes records.</p>
@@ -410,20 +736,29 @@
 
   <!-- 11. SUPPORT -->
   <section id="support">
-    <h2>11. Support</h2>
+    <h2><i class="fas fa-headset" style="color: #1d6f9c;"></i> 11. Support</h2>
     <p>Need help or found a bug? Contact the developer:</p>
     <ul>
-      <li><strong>Email:</strong> <a href="mailto:polas.habib@zohomail.com">expertteam@zohomail.com</a></li>
+      <li><strong>Email:</strong> <a href="mailto:polas.habib@zohomail.com">polas.habib@zohomail.com</a></li>
       <li><strong>Marketplace listing:</strong> <a href="https://marketplace.zoho.com/app/crm/datacheckforzohocrm" target="_blank" rel="noopener">Zoho Marketplace — Data Checker for Zoho CRM</a></li>
     </ul>
     <p>When reporting an issue, include your Zoho CRM edition, the module and date range scanned, and a screenshot of the report if possible.</p>
   </section>
 
+  <!-- ===== FOOTER ===== -->
+  <div class="footer-note">
+    <span><i class="fas fa-check-circle" style="color: #2e9b5e;"></i> Free forever</span>
+    <span><i class="fas fa-user-check"></i> No credit card required</span>
+    <span><i class="fas fa-cloud"></i> Works with Zoho CRM</span>
+    <span><i class="fas fa-rotate"></i> Updated regularly</span>
+  </div>
+
+  <div class="legal-links">
+    <a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+    <a href="terms.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+    <a href="mailto:polas.habib@zohomail.com"><i class="fas fa-envelope"></i> Contact</a>
+  </div>
+
 </div>
-
-<footer>
-  © 2025 Data Check for Zoho CRM. This is an independent extension and is not affiliated with Zoho Corporation.
-</footer>
-
 </body>
 </html>
