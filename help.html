@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & User Guide — Data Check for Zoho CRM</title>
+  <meta name="description" content="Step-by-step guide to install and use Data Check for Zoho CRM. Learn how to scan Leads, Contacts, and Accounts for missing data and duplicates.">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --orange: #d97706;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 1.05rem; }
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+    nav.toc h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    nav.toc ol { margin: 0; padding-left: 20px; }
+    nav.toc li { margin: 6px 0; }
+    nav.toc a { color: var(--primary); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    h2 { margin-top: 0; font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 24px 0 8px; font-size: 1.15rem; color: #0f172a; }
+    p { margin: 8px 0 14px; }
+    ul, ol { margin: 8px 0 16px; padding-left: 22px; }
+    li { margin: 6px 0; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      margin: 16px 0;
+      padding: 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .warning {
+      background: #fef3c7;
+      border-left: 4px solid var(--orange);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .success {
+      background: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+    th { background: #f1f5f9; font-weight: 600; }
+    .screenshot-placeholder {
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      section { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Data Check for Zoho CRM</h1>
+  <p>Help &amp; User Guide — Install, scan, and understand your data quality report</p>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#install">How to Install</a></li>
+      <li><a href="#access">How to Open the Extension</a></li>
+      <li><a href="#scan">Running a Data Quality Scan</a></li>
+      <li><a href="#report">Understanding the Report</a></li>
+      <li><a href="#duplicates">Checking Duplicates</a></li>
+      <li><a href="#metrics">Data Health Score &amp; Field Definitions</a></li>
+      <li><a href="#fix">What to Do After the Scan</a></li>
+      <li><a href="#faq">FAQ &amp; Troubleshooting</a></li>
+      <li><a href="#support">Support</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2>1. Overview</h2>
+    <p><strong>Data Check for Zoho CRM</strong> is a free data-quality scanner that helps you identify missing, incomplete, and duplicate records across your Zoho CRM <strong>Leads</strong>, <strong>Contacts</strong>, and <strong>Accounts</strong>. Instead of manually checking thousands of records, you can scan a selected date range in seconds and receive a visual report showing exactly where your CRM data needs attention.</p>
+    <p>The extension produces a <strong>Data Health Score</strong> (0–100%) per module, highlights missing email, phone, mobile, and address data, and performs a cross-module duplicate scan based on exact email, phone, name, company, or website domain matches.</p>
+    <div class="note">
+      <strong>Free forever:</strong> Data Check is 100% free with no subscription. It scans and reports — it does not modify or delete your CRM records.
+    </div>
+  </section>
+
+  <!-- 2. REQUIREMENTS -->
+  <section id="requirements">
+    <h2>2. Requirements</h2>
+    <ul>
+      <li>An active <strong>Zoho CRM</strong> account (any edition).</li>
+      <li>You must be a <strong>CRM Administrator</strong> to install the extension.</li>
+      <li>A modern browser (Chrome, Edge, Firefox, or Safari).</li>
+      <li>Read access to Leads, Contacts, and Accounts modules.</li>
+    </ul>
+  </section>
+
+  <!-- 3. INSTALL -->
+  <section id="install">
+    <h2>3. How to Install</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <strong>Open Zoho Marketplace.</strong> In your Zoho CRM, go to <code>Setup → Marketplace → All</code>, or visit the listing page for <em>Data Checker for Zoho CRM</em>.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Click “Install”.</strong> Review the extension details and accept the Terms of Service and data-access authorization.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <strong>Choose users/profiles.</strong> Select <em>Install for admins only</em>, <em>Install for all users</em>, or <em>Choose profiles</em>, then click <strong>Confirm</strong>.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <strong>Authorize access.</strong> Grant the extension permission to read Leads, Contacts, and Accounts. No write access is required for scanning.
+      </div>
+    </div>
+
+    <div class="success">
+      Installation is complete. The extension will now appear in your Zoho CRM sidebar or widget panel.
+    </div>
+  </section>
+
+  <!-- 4. ACCESS -->
+  <section id="access">
+    <h2>4. How to Open the Extension</h2>
+    <p>After installation, open the extension from any of these locations:</p>
+    <ul>
+      <li><strong>Sidebar panel:</strong> Click the <em>Data Checker</em> icon in the CRM right-hand sidebar.</li>
+      <li><strong>Widget panel:</strong> Open the widget drawer and select <em>Data Checker for Zoho CRM</em>.</li>
+      <li><strong>Marketplace → Installed:</strong> Click the extension name to launch it.</li>
+    </ul>
+    <div class="screenshot-placeholder">
+      📸 Screenshot suggestion: Sidebar icon / widget panel location inside Zoho CRM (blur any personal email or phone number).
+    </div>
+  </section>
+
+  <!-- 5. SCAN -->
+  <section id="scan">
+    <h2>5. Running a Data Quality Scan</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <strong>Set the Date Range.</strong> Use the <em>From</em> and <em>To</em> date fields to select the period of records you want to scan.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <strong>Click “Apply”.</strong> The extension scans all Leads, Contacts, and Accounts created or modified within that range.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <strong>Wait for the report.</strong> A green banner confirms: <em>“Data quality report ready for Leads, Contacts and Accounts.”</em>
+      </div>
+    </div>
+
+    <div class="screenshot-placeholder">
+      <img href="screenshot_1.png" />
+    </div>
+
+    <div class="note">
+      <strong>Tip:</strong> To scan your entire database, set a very wide date range (for example, 01/01/2000 to today). Larger ranges take slightly longer.
+    </div>
+  </section>
+
+  <!-- 6. REPORT -->
+  <section id="report">
+    <h2>6. Understanding the Report</h2>
+
+    <h3>Module Tabs</h3>
+    <p>The top row shows four tabs:</p>
+    <table>
+      <tr><th>Tab</th><th>What it shows</th></tr>
+      <tr><td><strong>Leads</strong></td><td>Health score and record count for Leads.</td></tr>
+      <tr><td><strong>Contacts</strong></td><td>Health score and record count for Contacts.</td></tr>
+      <tr><td><strong>Accounts</strong></td><td>Health score and record count for Accounts.</td></tr>
+      <tr><td><strong>Duplicates</strong></td><td>Cross-module duplicate scan results.</td></tr>
+    </table>
+
+    <h3>Data Health Score</h3>
+    <p>Each module tab displays a <strong>Data Health Score</strong> as a percentage, with a status label:</p>
+    <ul>
+      <li><strong>Healthy</strong> — high percentage, few or no issues.</li>
+      <li><strong>Warning</strong> — moderate issues; some fields need attention.</li>
+      <li><strong>Critical</strong> — low percentage; many incomplete or missing fields.</li>
+    </ul>
+    <p>The score is calculated from the number of clean records versus total records scanned. Alongside it you will see <strong>Total</strong> records scanned and <strong>Clean</strong> records.</p>
+
+    <h3>Issue Cards</h3>
+    <p>Four cards break down the specific problems found:</p>
+    <table>
+      <tr><th>Card</th><th>Meaning</th></tr>
+      <tr><td><strong>Missing Email</strong></td><td>Records where the Email field is empty.</td></tr>
+      <tr><td><strong>Missing Phone</strong></td><td>Records where the Phone field is empty.</td></tr>
+      <tr><td><strong>Missing Mobile</strong></td><td>Records where the Mobile field is empty.</td></tr>
+      <tr><td><strong>Incomplete Address</strong></td><td>Records with partially filled or completely empty address fields (city, postal code, country).</td></tr>
+    </table>
+
+    <h3>Issue Distribution Chart</h3>
+    <p>A donut chart visualizes the proportion of clean records versus each issue type. Hover over a segment to see its exact value.</p>
+
+    <h3>Module Comparison Chart</h3>
+    <p>A bar chart compares the health scores of Leads, Contacts, and Accounts side by side, so you can quickly see which module needs the most attention.</p>
+
+    <div class="screenshot-placeholder">
+      📸 Screenshot suggestion: A full Data Quality Report dashboard showing the health score, issue cards, donut chart, and comparison chart.
+    </div>
+  </section>
+
+  <!-- 7. DUPLICATES -->
+  <section id="duplicates">
+    <h2>7. Checking Duplicates</h2>
+    <p>Click the <strong>Duplicates</strong> tab to run a cross-module duplicate scan. The scan looks for records that share matching values across Leads, Contacts, and Accounts.</p>
+
+    <h3>Duplicate Match Types</h3>
+    <table>
+      <tr><th>Match Type</th><th>What it compares</th></tr>
+      <tr><td><strong>Exact Email</strong></td><td>Identical email addresses.</td></tr>
+      <tr><td><strong>Exact Phone</strong></td><td>Identical phone numbers (normalized).</td></tr>
+      <tr><td><strong>Email or Phone</strong></td><td>Either email or phone matches.</td></tr>
+      <tr><td><strong>Name</strong></td><td>Normalized full name (Leads/Contacts) or Account Name (Accounts).</td></tr>
+      <tr><td><strong>Company</strong></td><td>Normalized company name.</td></tr>
+      <tr><td><strong>Website Domain</strong></td><td>Normalized website domain.</td></tr>
+    </table>
+
+    <p>Select a match type to view the duplicate groups. Each row shows the matched value and the number of records in that group (for example, <code>2 records</code> or <code>3 records</code>).</p>
+
+    <div class="warning">
+      <strong>Note on Name matches:</strong> Name-based duplicates use normalized full names. Common names (e.g., “John Smith”) can produce false positives. Always review before merging or deleting records.
+    </div>
+
+    <div class="screenshot-placeholder">
+      📸 Screenshot suggestion: Duplicates tab showing match-type filters and a list of duplicate groups.
+    </div>
+  </section>
+
+  <!-- 8. METRICS -->
+  <section id="metrics">
+    <h2>8. Data Health Score &amp; Field Definitions</h2>
+
+    <h3>How the Data Health Score is Calculated</h3>
+    <p>The score is the percentage of records in the selected module that have <strong>all required fields complete</strong> (no missing email, phone, mobile, or incomplete address).</p>
+    <p><code>Health Score = (Clean Records ÷ Total Records) × 100</code></p>
+
+    <h3>Status Thresholds</h3>
+    <table>
+      <tr><th>Status</th><th>Indicative Range</th><th>Action</th></tr>
+      <tr><td><strong>Healthy</strong></td><td>High (e.g., 80–100%)</td><td>Maintain; spot-check periodically.</td></tr>
+      <tr><td><strong>Warning</strong></td><td>Moderate (e.g., 40–79%)</td><td>Review issue cards and enrich fields.</td></tr>
+      <tr><td><strong>Critical</strong></td><td>Low (e.g., below 40%)</td><td>Prioritize data cleanup immediately.</td></tr>
+    </table>
+
+    <h3>Field Definitions</h3>
+    <ul>
+      <li><strong>Total Records Scanned:</strong> Number of records in the selected module and date range.</li>
+      <li><strong>Clean Records:</strong> Records with no detected issues.</li>
+      <li><strong>Records In Some Duplicate Group:</strong> Total records participating in at least one duplicate match.</li>
+      <li><strong>Leads / Contacts / Accounts counts:</strong> Breakdown of records scanned per module.</li>
+    </ul>
+  </section>
+
+  <!-- 9. FIX -->
+  <section id="fix">
+    <h2>9. What to Do After the Scan</h2>
+    <p>Data Check is a <strong>scanner and reporting tool</strong>. To fix the issues it finds, you can:</p>
+    <ol>
+      <li><strong>Manually clean records</strong> in Zoho CRM using the duplicate groups and issue counts as your checklist.</li>
+      <li><strong>Use Zoho CRM’s built-in duplicate management</strong> (<code>Setup → Data Administration → Duplicate Check</code>) to merge duplicates.</li>
+      <li><strong>Enrich missing fields</strong> using Zoho CRM’s mass update, import, or third-party enrichment tools.</li>
+      <li><strong>Automate fixes with Data Guardian</strong> (optional paid companion) for automated validation, health scoring, and scheduled reports.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Best practice:</strong> Re-run Data Check after cleanup to confirm your Data Health Score improves.
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section id="faq">
+    <h2>10. FAQ &amp; Troubleshooting</h2>
+
+    <h3>Why is my Health Score 0% or very low?</h3>
+    <p>Your scanned records may have many blank fields (especially Mobile and Address). Check the issue cards to see which fields are missing most often. Also confirm your date range actually includes records.</p>
+
+    <h3>The scan returns very few records.</h3>
+    <p>Narrow date ranges exclude older records. Widen the <em>From</em> and <em>To</em> dates and click <strong>Apply</strong> again.</p>
+
+    <h3>Why do I see false-positive duplicates?</h3>
+    <p>Name and Company matching uses normalized text and can group common names together. Review each group before merging. Use Exact Email or Exact Phone for higher-confidence matches.</p>
+
+    <h3>Does Data Check modify or delete my records?</h3>
+    <p>No. Data Check is read-only. It scans and reports; it never edits, merges, or deletes CRM data.</p>
+
+    <h3>The extension is not visible in the sidebar.</h3>
+    <p>Confirm the extension was installed for your profile. Ask your CRM administrator to check <code>Setup → Marketplace → Installed</code> and ensure your profile has access.</p>
+
+    <h3>I get a permission or authorization error.</h3>
+    <p>Ensure you are a CRM Administrator during installation and that you granted read access to Leads, Contacts, and Accounts. Reinstall the extension if permissions were declined.</p>
+
+    <h3>Is there a record limit?</h3>
+    <p>There is no hard limit, but very large date ranges may take longer to scan. For best performance, scan in manageable date windows.</p>
+  </section>
+
+  <!-- 11. SUPPORT -->
+  <section id="support">
+    <h2>11. Support</h2>
+    <p>Need help or found a bug? Contact the developer:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:polas.habib@zohomail.com">expertteam@zohomail.com</a></li>
+      <li><strong>Marketplace listing:</strong> <a href="https://marketplace.zoho.com/app/crm/datacheckforzohocrm" target="_blank" rel="noopener">Zoho Marketplace — Data Checker for Zoho CRM</a></li>
+    </ul>
+    <p>When reporting an issue, include your Zoho CRM edition, the module and date range scanned, and a screenshot of the report if possible.</p>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Data Check for Zoho CRM. This is an independent extension and is not affiliated with Zoho Corporation.
+</footer>
+
+</body>
+</html>
